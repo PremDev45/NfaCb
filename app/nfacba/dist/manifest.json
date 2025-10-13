@@ -153,8 +153,41 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/NfaDetails"
+              "contextPath": "/NfaDetails",
+              "content": {
+                "body": {
+                  "sections": {
+                    "Fragment": {
+                      "template": "nfacba.ext.fragment.Fragment",
+                      "title": " ",
+                      "showTitle": false
+                    }
+                  }
+                },
+                "header": {
+                  "facets": {
+                    "HeaderFragment": {
+                      "template": "nfacba.ext.fragment.HeaderFragment",
+                      "templateEdit": "nfacba.ext.fragment.Fragment",
+                      "stashed": false,
+                      "requestGroupId": "Heroes",
+                      "flexSettings": {
+                        "designtime": "Default"
+                      }
+                    }
+                  }
+                }
+              }
             }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "nfacba.ext.controller.ObjectPage"
           }
         }
       }

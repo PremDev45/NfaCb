@@ -52,10 +52,10 @@ sap.ui.define([
         onPress_priccebasis: function (oEvent) {
             debugger
             MessageToast.show("Me toooo");
-            var leftitems = oEvent.getSource().getParent().getParent().getItems();
-            var hBox = oEvent.getSource().getParent().getParent().getParent().getParent();
-            let leftsection = hBox.getItems()[1].getContent()[0].getItems();
-
+            // var leftitems = oEvent.getSource().getParent().getParent().getItems();
+            // var hBox = oEvent.getSource().getParent().getParent().getParent().getParent();
+            // let leftsection = hBox.getItems()[1].getContent()[0].getItems();
+            // ==================above commented by azz
             // for (let j = 0; j < leftsection.length; j++) {
             //     if (leftsection[j].getItems()[2].getVisible() == true) {
             //         leftsection[j].getItems()[2].setVisible(false);
@@ -83,6 +83,41 @@ sap.ui.define([
             //     }
 
             // }
-        }
+            var oContainer = oEvent.getSource().getParent().getParent(); // The container holding the items
+            var items = oContainer.getItems();
+            debugger
+
+            // Toggle visibility of specific elements inside leftSection
+            var isExpanded = items[13] && items[13].getVisible(); // true = currently visible, so we need to hide
+
+            if (isExpanded == true) {
+                // Loop through items 2 to 22 and set visibility
+                for (let i = 13; i <= 22; i++) {
+                    if (items[i]) {
+                        items[i].setVisible(!isExpanded); // Hide if currently visible, show if currently hidden
+                    }
+                }
+            } else {
+                for (let i = 13; i <= 22; i++) {
+                    if (items[i]) {
+                        items[i].setVisible(true); // Hide if currently visible, show if currently hidden
+                    }
+                }
+
+            }
+
+                // Toggle icon source (up/down arrow)
+                var oIcon = oEvent.getSource(); // Assuming the event source is a sap.ui.core.Icon
+                var currentSrc = oIcon.getSrc();
+                // if (currentSrc === "sap-icon://navigation-down-arrow") {
+                //     oIcon.setSrc("sap-icon://navigation-right-arrow");
+                // } else {
+                //     oIcon.setSrc("sap-icon://navigation-down-arrow");
+                // }
+                 var oIcon = oEvent.getSource();
+                oIcon.setSrc(isExpanded ? "sap-icon://navigation-right-arrow" : "sap-icon://navigation-down-arrow");
+
+            }
+        
     };
 });

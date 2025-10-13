@@ -148,6 +148,13 @@
                       "template": "nfacba.ext.fragment.Fragment",
                       "title": " ",
                       "showTitle": false
+                    },
+                    "AllDetails": {
+                      "template": "nfacba.ext.fragment.AllDetails",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Fragment"
+                      }
                     }
                   }
                 },

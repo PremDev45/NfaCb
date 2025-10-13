@@ -1,0 +1,73 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <HBox width="100%" wrap="Wrap" class="sapUiSmallMarginTop">
+        <!-- Left Panel: Header -->
+        <VBox width="25%" class="headerBox sapUiSmallMarginEnd">
+            <Panel headerText="Header Details" expandable="false" class="sapUiNoContentPadding">
+                <Table inset="false" class="headerTable">
+                    <columns>
+                        <Column><Text text="Base Line Spend"/></Column>
+                        <Column><Text text="NFA Number"/></Column>
+                        <Column><Text text="RFP Number"/></Column>
+                        <Column><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{detailsModel>/header/BaseLineSpend}"/>
+                                <Text text="{detailsModel>/header/NfaNumber}"/>
+                                <Text text="{detailsModel>/header/RfpNumber}"/>
+                                <Text text="{detailsModel>/header/Status}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+        </VBox>
+
+        <!-- Right Panel: Vendors -->
+        <VBox width="75%" class="vendorSection sapUiTinyMarginBegin" items="{detailsModel>/vendors}">
+            <items>
+                <VBox class="vendorCardBox sapUiMediumMargin">
+                    <!-- Vendor Header -->
+                    <Text text="{detailsModel>VendorName}" class="vendorName"/>
+                    <Text text="Doc ID: {detailsModel>NfaNumber}" class="vendorSubText"/>
+                    <Text text="Vendor Code: {detailsModel>ProposedVendorCode}" class="vendorSubText"/>
+                    <Text text="Awarded: {detailsModel>AwardedVendor}" class="vendorSubText"/>
+
+                    <!-- Round Tables Side by Side -->
+                    <HBox wrap="Wrap" class="sapUiSmallMarginTop">
+                        <items>
+                            <VBox items="{detailsModel>roundDetails}" class="roundBox sapUiTinyMarginEnd">
+                                <Text text="Round {detailsModel>round}" class="roundTitle"/>
+                                <Table inset="false" class="roundTable">
+                                    <columns>
+                                        <Column><Text text="Item Code"/></Column>
+                                        <Column><Text text="UOM"/></Column>
+                                        <Column><Text text="Unit Price"/></Column>
+                                        <Column><Text text="Quantity"/></Column>
+                                        <Column><Text text="Total"/></Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem items="{detailsModel>items}">
+                                            <cells>
+                                                <Text text="{detailsModel>ItemCode}"/>
+                                                <Text text="{detailsModel>Uom}"/>
+                                                <Text text="{detailsModel>UnitPrice}"/>
+                                                <Text text="{detailsModel>Quantity}"/>
+                                                <Text text="{detailsModel>Total}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </VBox>
+                        </items>
+                    </HBox>
+                </VBox>
+            </items>
+        </VBox>
+    </HBox>
+</core:FragmentDefinition>

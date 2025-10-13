@@ -41,6 +41,7 @@ entity NfaDetails {
         CreatedBy                              : String; //
         TaskId                                 : String; //
         WorkFlowId                             : String; //
+        maxRound                               : Int16;
         //missalanious//
 
 
@@ -118,7 +119,7 @@ entity NfaVendorData {
         FinalQuote                                      : String;
         VendorLocation                                  : String; //
         OrderAmountOrSplitOrderAmount                   : String; //
-        DiscountPercentage                              : String; //
+
 
         //vendor response details//
         //vendor response//
@@ -137,40 +138,40 @@ entity NfaVendorData {
         NegotiationCommittee                            : String; //
         IsThereAnyImportSupplyUnderThisProposal         : Boolean; //
         LastPurchasePriceClpp                           : String; //
-        ContractPeriod                                  : Int16; //
-        OrderTypePartiesContactedAndTechnicallyAccepted : String; //
+        ContractPeriod                                  : Int16; ///
+        OrderTypePartiesContactedAndTechnicallyAccepted : String; ///
         // ContractManagerName                             : String;
-        IsVendorDependency                              : Boolean; //
-        VendorsLatestAvailableTurnover                  : String; //
-        TotalVendorSpendforCurrentFY                    : String; //
+        IsVendorDependency                              : Boolean; ///
+        VendorsLatestAvailableTurnover                  : String; ///
+        TotalVendorSpendforCurrentFY                    : String; ///
         ShortlistedPartiesCredentialsBackground         : String;
-        InternalSLAsKPIsForTheContract                  : String; //
-        ContractValueBasicValue                         : String; //
-        FTAEPCGAnyOtherBenefitAvailedForDutySaving      : Boolean; //
-        ApproximateDutyAmountInINR                      : String; //
-        MonthlyQuantity                                 : String; //
-        ReasonForPostFactoNFAIfApplicable               : String; //
+        InternalSLAsKPIsForTheContract                  : String; ///
+        ContractValueBasicValue                         : String; ///
+        FTAEPCGAnyOtherBenefitAvailedForDutySaving      : Boolean; ///
+        ApproximateDutyAmountInINR                      : String; ///
+        MonthlyQuantity                                 : String; ///
+        ReasonForPostFactoNFAIfApplicable               : String; ///
         IncoTerm                                        : String;
-        TermsOfPaymentMilestoneOnwhichPaymentWillBemade : String; //
-        PackingForwarding                               : String; //
-        Insurance                                       : String; //
-        LiquidatedDamages                               : String; //
-        LiquidatedDamagesClause                         : String; //
-        PbgAndSd                                        : String; //
-        PbgAndSdClause                                  : String; //
-        JobClearanceCertificates                        : String; //
-        HrClearanceCertificates                         : String; //
-        OtherKeyTerms                                   : String; //
+        TermsOfPaymentMilestoneOnwhichPaymentWillBemade : String; ///
+        PackingForwarding                               : String; ///
+        Insurance                                       : String; ///
+        LiquidatedDamages                               : String; ///
+        LiquidatedDamagesClause                         : String; ///
+        PbgAndSd                                        : String; ///
+        PbgAndSdClause                                  : String; ///
+        JobClearanceCertificates                        : String; ///
+        HrClearanceCertificates                         : String; ///
+        OtherKeyTerms                                   : String; ///
         //vendor response//
         //terms and conditions//
-        RationalForAwardingContractToDependentPartner   : String; //
+        RationalForAwardingContractToDependentPartner   : String; ///
         //terms and conditions//
         //Item level info//
-        ProductServiceDescriptionBackground             : String; //
+        ProductServiceDescriptionBackground             : String; ///
         ApprovalRequestedForSubject                     : String;
         ComparisonOfOffer                               : String;
         TaxAmount                                       : String;
-        DeliveryLeadTime                                : String; //
+        DeliveryLeadTime                                : String; ///
         //Item level info//
 
 
@@ -235,9 +236,11 @@ entity NfaVendorItemsDetails {
     key ItemCode                             : String;
     key round                                : Int16;
         //item Details//
+        Name                                 : String;
         Rank                                 : String; //
         Freight                              : String; //
         HsnOrSacCode                         : String;
+        DiscountPercentage                   : String; //
         ItemShortDescription                 : String; //
         Uom                                  : String; //
         Quantity                             : String; //
