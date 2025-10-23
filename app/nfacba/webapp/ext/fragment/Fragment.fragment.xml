@@ -1,178 +1,457 @@
 <core:FragmentDefinition
     xmlns:core="sap.ui.core"
     xmlns="sap.m"
-    xmlns:macros="sap.fe.macros"
->
-<ScrollContainer id="_IDGenScrollContainer1" vertical="true" horizontal="false" height="700px" width="100%">
-    <HBox id="_IDGenHBox" width="100%"  alignItems="Start">
-        <!-- LEFT SECTION: Better group, clear field vertical stacking -->
-        <VBox id="_IDGenVBox" width="35%" class="leftSectionStyled">
-            <!-- SOP and Vendor Table as card -->
-        <VBox id="_IDGenVBox1" class="sopCard" width="100%" height="350px">
-    <HBox id="_IDGenHBox1">
-        <Label id="_IDGenLabel" design="Bold" text="SOP :" />
-        <Text id="_IDGenText" text="TEST" />
-    </HBox>
+    xmlns:macros="sap.fe.macros">
 
+    <ScrollContainer id="_IDGenScrollContainer" vertical="true" horizontal="false" height="auto" width="100%">
+        <HBox id="_IDGenHBox" width="100%">
 
-   <HBox id="_IDGenHBoxTableFields" width="100%" alignItems="Start">
-  <!-- Vendor Table at left, readable -->
-  <Table id="_IDGenTable" width="72%" minWidth="320px">
-    <columns>
-      <Column id="_IDGenColumn" width="150px"><Label id="_IDGenLabel1" text="Vendor Name" design="Bold"/></Column>
-      <Column id="_IDGenColumn1" width="120px"><Label id="_IDGenLabel2" text="Awarded Vendor" design="Bold"/></Column>
-    </columns>
-    <items>
-      <ColumnListItem id="_IDGenColumnListItem">
-        <cells>
-          <Text id="_IDGenText1" text="ASSOCIATED E..." />
-          <Text id="_IDGenText2" text="20,000" />
-        </cells>
-      </ColumnListItem>
-      <ColumnListItem id="_IDGenColumnListItem1">
-        <cells>
-          <Text id="_IDGenText3" text="New Supplier t..." />
-          <Text id="_IDGenText4" text="14,000" />
-        </cells>
-      </ColumnListItem>
-    </items>
-  </Table>
-  <!-- Fields on right, with margin for spacing -->
-  <VBox width="28%" alignItems="End" style="margin-left: 2rem;">
-    <Text text="Supplier :" class="leftFieldLabel"/>
-    <Text text="Doc. Id :" class="leftFieldLabel"/>
-    <Text text="Date :" class="leftFieldLabel"/>
-  </VBox>
-</HBox>
+            <!-- LEFT SECTION: SOP, Vendor, Item Tables -->
+          <VBox id="_IDGenVBox" width="25%" class="vbTable1">
+    <!-- Vendor Table -->
+    <Table
+        id="_IDGenTable"
+        items="{/NfaVendorData}"
+        width="100%"
+        inset="false"
+        class="sopTab">
+        <columns>
+            <Column id="_IDGenColumn"><Label id="_IDGenLabel" text="Vendor Name" /></Column>
+            <Column id="_IDGenColumn1"><Label id="_IDGenLabel1" text="Awarded Vendor" /></Column>
+        </columns>
+        <items>
+            <ColumnListItem id="_IDGenColumnListItem">
+                <cells>
+                    <Text id="_IDGenText" text="{VendorName}" />
+                    <Text id="_IDGenText1" text="{AwardedVendor}" />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
 
+    <!-- Item Table with Horizontal Scroll -->
+    <ScrollContainer id="_IDGenScrollContainer4"
+        width="100%"
+        height="auto"
+        horizontal="true"
+        vertical="false"
+        class="tableScrollWrapper">
 
+        <Table
+            id="_IDGenTable1"
+            width="auto"
+            inset="false"
+            class="sopItem"
+            items="{ path: '/NfaVendorItemsDetails' }">
+
+            <columns>
+                <Column id="_IDGenColumn2"><Label id="_IDGenLabel2" text="Item" /></Column>
+                <Column id="_IDGenColumn3"><Label id="_IDGenLabel3" text="Item Code" /></Column>
+                <Column id="_IDGenColumn4"><Label id="_IDGenLabel4" text="UoM" /></Column>
+                <Column id="_IDGenColumn5"><Label id="_IDGenLabel5" text="Quantity" /></Column>
+                <Column id="_IDGenColumn6"><Label id="_IDGenLabel6" text="Description" /></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem id="_IDGenColumnListItem1">
+                    <cells>
+                        <Text id="_IDGenText2" text="{Name}" />
+                        <Text id="_IDGenText3" text="{ItemCode}" />
+                        <Text id="_IDGenText4" text="{Uom}" />
+                        <Text id="_IDGenText5" text="{Quantity}" />
+                        <Text id="_IDGenText6" text="{Description}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </ScrollContainer>
 </VBox>
 
 
-            <!-- All field labels vertically, align by padding for table feel -->
-            <VBox id="_IDGenVBox2" class="fieldsBlock">
-                <Text id="_IDGenText5" text="Spares for 2 Years operation" class="leftField"/>
-                <Text id="_IDGenText6" text="Grand Total" class="leftField leftFieldBold"/>
-                <Text id="_IDGenText7" text="Freight" class="leftField"/>
-                <Text id="_IDGenText8" text="Inspection / Testing Charges" class="leftField"/>
-                <Text id="_IDGenText9" text="Documentation Charges" class="leftField"/>
-                <Text id="_IDGenText10" text="RNOD" class="leftField leftFieldBold"/>
-                <Text id="_IDGenText11" text="Custom Duty and Cess" class="leftField"/>
-                <Text id="_IDGenText12" text="Tax" class="leftField"/>
-                <Text id="_IDGenText13" text="Shipment charges from EXW to ISRO Mahendragiri" class="leftField"/>
-                <Text id="_IDGenText14" text="Total Basic Price including packing,..." class="leftField leftFieldBold"/>
-                <Text id="_IDGenText15" text="Total Basic Price including packing, marking and..." class="leftField leftFieldBold"/>
-                <Text id="_IDGenText16" text="Per Diem rate for Supervision for Erection and commissioning" class="leftField"/>
-                <Text id="_IDGenText17" text="View more..." class="leftField leftFieldBold"/>
-                <Text id="_IDGenText18" text="Scope and Responsibilities" class="leftField"/>
-                <Text id="_IDGenText19" text="Commercial Terms" class="leftField"/>
-                <Text id="_IDGenText20" text="Compliance Terms" class="leftField"/>
-                <Text id="_IDGenText21" text="Others" class="leftField"/>
-                <Text id="_IDGenText22" text="Contact Person" class="leftField"/>
-                <Text id="_IDGenText23" text="Contact No." class="leftField"/>
-                <Text id="_IDGenText24" text="Order can be given to..." class="leftField"/>
-                <Text id="_IDGenText25" text="Technically Approved" class="leftField"/>
-                <Text id="_IDGenText26" text="Approved Vendor" class="leftField"/>
+            <!-- RIGHT SECTION: Supplier Cards side by side -->
+            <VBox id="_IDGenVBox1" width="75%" class="sapUiSmallMarginTop sapUiMediumMarginBottom">
+               
+
+                <HBox id="_IDGenHBox3" width="100%" justifyContent="SpaceBetween" wrap="Wrap" class="supplierContainer">
+
+                    <!-- Supplier 1 Card -->
+                    <VBox id="_IDGenVBox2" class="sapUiSmallMargin cardBox" width="46%">
+                    
+                        <Panel id="_IDGenPanel"    headerText="Supplier 1: {}"  expandable="false" class="sapUiNoContentPadding">
+                            <VBox id="_IDGenVBox3" class="sapUiSmallMargin">
+                                <HBox id="_IDGenHBox4" justifyContent="SpaceBetween" alignItems="Center">
+                                    <ObjectStatus id="_IDGenObjectStatus" text="Awarded" state="Success" />
+                                </HBox>
+                                
+                                <!-- Fixed Container for Round Comparison -->
+                                <HBox id="_IDGenHBox5" width="100%" height="400px" class="roundComparisonMainContainer">
+                                    
+                                    <!-- Fixed Labels Column -->
+                                    <VBox id="_IDGenVBox4" width="140px" class="fixedLabelsContainer">
+                                        <VBox id="_IDGenVBox5" height="40px" justifyContent="Center" class="roundHeaderSpacer">
+                                            <Label id="_IDGenLabel8" text="" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox6" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel9" text="Doc ID:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox7" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel10" text="Date:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox8" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel11" text="Unit Price:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox9" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel12" text="Quantity:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox10" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel13" text="Total Amount:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox11" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel14" text="Freight:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox12" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel15" text="Inspection / Testing Charges:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox13" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel16" text="Documentation Charges:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox14" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel17" text="Custom Duty and Cess:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox15" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel18" text="Tax:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox16" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel19" text="Grand Total:" class="fixedLabelText grandTotalFixedLabel" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox17" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel20" text="Tax Code:" class="fixedLabelText" />
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Scrollable Rounds Container -->
+                                    <ScrollContainer id="_IDGenScrollContainer1" 
+                                        vertical="true" 
+                                        horizontal="true" 
+                                        height="calc(100% - 10px)" 
+                                        width="258px"
+                                        class="roundsScrollContainer">
+                                        
+                                        <HBox id="_IDGenHBox6" class="roundsValuesHBox">
+                                            
+                                            <!-- Round 1 Values -->
+                                            <VBox id="_IDGenVBox18" width="200px" class="roundValueColumn">
+                                                <VBox id="_IDGenVBox19" height="40px" justifyContent="Center" class="roundHeaderColumn">
+                                                    <Label id="_IDGenLabel21" text="Round 1" class="roundHeaderText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox20" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText15" text="1024436189" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox21" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText16" text="01/03/2024" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox22" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText17" text="2,000 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox23" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText18" text="4" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox24" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText19" text="8,000 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox25" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText20" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox26" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText21" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox27" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText22" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox28" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText23" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox29" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText24" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox30" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText25" text="8,000 INR" class="roundValueText grandTotalValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox31" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText26" text="M0 MM GST Tax code" class="roundValueText" />
+                                                </VBox>
+                                            </VBox>
+
+                                            <!-- Round 2 Values -->
+                                            <VBox id="_IDGenVBox32" width="200px" class="roundValueColumn">
+                                                <VBox id="_IDGenVBox33" height="40px" justifyContent="Center" class="roundHeaderColumn">
+                                                    <Label id="_IDGenLabel22" text="Round 2" class="roundHeaderText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox34" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText27" text="1024436190" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox35" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText28" text="15/04/2024" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox36" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText29" text="2,100 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox37" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText30" text="5" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox38" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText31" text="10,500 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox39" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText32" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox40" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText33" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox41" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText34" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox42" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText35" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox43" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText36" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox44" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText37" text="10,500 INR" class="roundValueText grandTotalValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox45" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText38" text="M0 MM GST Tax code" class="roundValueText" />
+                                                </VBox>
+                                            </VBox>
+
+                                            <!-- Round 3 Values (Example) -->
+                                            <VBox id="_IDGenVBox46" width="200px" class="roundValueColumn">
+                                                <VBox id="_IDGenVBox47" height="40px" justifyContent="Center" class="roundHeaderColumn">
+                                                    <Label id="_IDGenLabel23" text="Round 3" class="roundHeaderText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox48" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText39" text="1024436191" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox49" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText40" text="20/05/2024" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox50" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText41" text="2,200 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox51" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText42" text="6" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox52" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText43" text="13,200 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox53" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText44" text="500 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox54" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText45" text="200 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox55" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText46" text="100 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox56" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText47" text="300 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox57" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText48" text="1,000 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox58" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText49" text="14,200 INR" class="roundValueText grandTotalValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox59" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText50" text="M0 MM GST Tax code" class="roundValueText" />
+                                                </VBox>
+                                            </VBox>
+
+                                        </HBox>
+                                    </ScrollContainer>
+                                </HBox>
+
+                                <HBox id="_IDGenHBox7" justifyContent="End" class="grandTotalBox sapUiSmallMarginTop">
+                                    <Label id="_IDGenLabel24" text="Grand Total:" class="grandTotalLabel"/>
+                                    <Text id="_IDGenText51" text="10,500 INR" class="grandTotalValue"/>
+                                </HBox>
+                            </VBox>
+                        </Panel>
+                    </VBox>
+
+                    <!-- Supplier 2 Card -->
+                    <VBox id="_IDGenVBox60" class="sapUiSmallMargin cardBox" width="46%">
+                        <Panel id="_IDGenPanel1" headerText="Supplier 2: New Supplier test 2" expandable="false" class="sapUiNoContentPadding">
+                            <VBox id="_IDGenVBox61" class="sapUiSmallMargin">
+                                <HBox id="_IDGenHBox8" justifyContent="SpaceBetween" alignItems="Center">
+                                    <ObjectStatus id="_IDGenObjectStatus1" text="Awarded" state="Success" />
+                                </HBox>
+                                
+                                <!-- Fixed Container for Round Comparison -->
+                                <HBox id="_IDGenHBox9" width="100%" height="400px" class="roundComparisonMainContainer">
+                                    
+                                    <!-- Fixed Labels Column -->
+                                    <VBox id="_IDGenVBox62" width="140px" class="fixedLabelsContainer">
+                                        <VBox id="_IDGenVBox63" height="40px" justifyContent="Center" class="roundHeaderSpacer roundValueColumn">
+                                            <Label id="_IDGenLabel25" text="" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox64" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel26" text="Doc ID:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox65" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel27" text="Date:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox66" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel28" text="Unit Price:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox67" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel29" text="Quantity:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox68" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel30" text="Total Amount:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox69" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel31" text="Freight:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox70" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel32" text="Inspection / Testing Charges:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox71" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel33" text="Documentation Charges:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox72" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel34" text="Custom Duty and Cess:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox73" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel35" text="Tax:" class="fixedLabelText" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox74" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel36" text="Grand Total:" class="fixedLabelText grandTotalFixedLabel" />
+                                        </VBox>
+                                        <VBox id="_IDGenVBox75" height="40px" justifyContent="Center">
+                                            <Label id="_IDGenLabel37" text="Tax Code:" class="fixedLabelText" />
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Scrollable Rounds Container -->
+                                    <ScrollContainer id="_IDGenScrollContainer2" 
+                                        vertical="true" 
+                                        horizontal="true" 
+                                        height="100%"
+                                        width="calc(100% - 140px)"
+                                        class="roundsScrollContainer">
+                                        
+                                        <HBox id="_IDGenHBox10" class="roundsValuesHBox">
+                                            
+                                            <!-- Round 1 Values -->
+                                            <VBox id="_IDGenVBox76" width="200px" class="roundValueColumn">
+                                                <VBox id="_IDGenVBox77" height="40px" justifyContent="Center" class="roundHeaderColumn">
+                                                    <Label id="_IDGenLabel38" text="Round 1" class="roundHeaderText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox78" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText52" text="1024436189" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox79" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText53" text="01/03/2024" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox80" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText54" text="2,000 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox81" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText55" text="4" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox82" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText56" text="8,000 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox83" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText57" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox84" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText58" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox85" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText59" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox86" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText60" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox87" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText61" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox88" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText62" text="8,000 INR" class="roundValueText grandTotalValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox89" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText63" text="M0 MM GST Tax code" class="roundValueText" />
+                                                </VBox>
+                                            </VBox>
+
+                                            <!-- Round 2 Values -->
+                                            <VBox id="_IDGenVBox90" width="200px" class="roundValueColumn">
+                                                <VBox id="_IDGenVBox91" height="40px" justifyContent="Center" class="roundHeaderColumn">
+                                                    <Label id="_IDGenLabel39" text="Round 2" class="roundHeaderText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox92" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText64" text="1024436190" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox93" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText65" text="15/04/2024" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox94" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText66" text="2,100 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox95" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText67" text="5" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox96" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText68" text="10,500 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox97" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText69" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox98" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText70" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox99" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText71" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox100" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText72" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox101" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText73" text="0 INR" class="roundValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox102" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText74" text="10,500 INR" class="roundValueText grandTotalValueText" />
+                                                </VBox>
+                                                <VBox id="_IDGenVBox103" height="40px" justifyContent="Center">
+                                                    <Text id="_IDGenText75" text="M0 MM GST Tax code" class="roundValueText" />
+                                                </VBox>
+                                            </VBox>
+
+                                        </HBox>
+                                    </ScrollContainer>
+                                </HBox>
+
+                                <HBox id="_IDGenHBox11" justifyContent="End" class="grandTotalBox sapUiSmallMarginTop">
+                                    <Label id="_IDGenLabel40" text="Grand Total:" class="grandTotalLabel"/>
+                                    <Text id="_IDGenText76" text="10,500 INR" class="grandTotalValue"/>
+                                </HBox>
+                            </VBox>
+                        </Panel>
+                    </VBox>
+
+                </HBox>
+
+
+
+
+
+                
+
+    
             </VBox>
-        </VBox>
-        <!-- RIGHT SECTION: Cards at top, aligned value columns below -->
-        <VBox id="_IDGenVBox3" width="70%" class="rightSectionStyled">
-            <!-- Associated supplier cards at the top -->
-            <HBox id="_IDGenHBox2" width="100%" class="supplierCardsRow">
-                <!-- Supplier 1 Card -->
-                <VBox id="_IDGenVBox4" width="48%" class="supplierCardStyled">
-                    <Label id="_IDGenLabel3" text="ASSOCIATED ELEC..." design="Bold" class="supplierTitle"/>
-                    <Text id="_IDGenText27" text="Doc: 1024436189 | 01/03/2024"/>
-                    <Label id="_IDGenLabel4" text="Last Published (Before RA)" design="Bold" class="supplierSubtitle"/>
-                    <Table id="_IDGenTable1" width="100%">
-                        <columns>
-                            <Column id="_IDGenColumn2"><Text id="_IDGenText28" text="Unit Price"/></Column>
-                            <Column id="_IDGenColumn3"><Text id="_IDGenText29" text="Quantity"/></Column>
-                            <Column id="_IDGenColumn4"><Text id="_IDGenText30" text="Total Amount"/></Column>
-                        </columns>
-                        <items>
-                            <ColumnListItem id="_IDGenColumnListItem2">
-                                <cells>
-                                    <Text id="_IDGenText31" text="2,000 INR"/>
-                                    <Text id="_IDGenText32" text="4"/>
-                                    <Text id="_IDGenText33" text="8,000 INR"/>
-                                </cells>
-                            </ColumnListItem>
-                        </items>
-                    </Table>
-                    <HBox id="_IDGenHBox3" alignItems="End">
-                        <Text id="_IDGenText34" text="8,000 INR"/>
-                        <Text id="_IDGenText35" text="0 INR"/>
-                    </HBox>
-                </VBox>
-                <!-- Supplier 2 Card -->
-                <VBox id="_IDGenVBox5" width="48%" class="supplierCardStyled">
-                    <Label id="_IDGenLabel5" text="New Supplier test 2" design="Bold" class="supplierTitle"/>
-                    <Text id="_IDGenText36" text="Doc: 1024436189 | 01/03/2024"/>
-                    <Label id="_IDGenLabel6" text="Last Published (Before RA)" design="Bold" class="supplierSubtitle"/>
-                    <Table id="_IDGenTable2" width="100%">
-                        <columns>
-                            <Column id="_IDGenColumn5"><Text id="_IDGenText37" text="Unit Price"/></Column>
-                            <Column id="_IDGenColumn6"><Text id="_IDGenText38" text="Quantity"/></Column>
-                            <Column id="_IDGenColumn7"><Text id="_IDGenText39" text="Total Amount"/></Column>
-                        </columns>
-                        <items>
-                            <ColumnListItem id="_IDGenColumnListItem3">
-                                <cells>
-                                    <Text id="_IDGenText40" text="1,400 INR"/>
-                                    <Text id="_IDGenText41" text="6"/>
-                                    <Text id="_IDGenText42" text="8,400 INR"/>
-                                </cells>
-                            </ColumnListItem>
-                        </items>
-                    </Table>
-                    <HBox id="_IDGenHBox4" alignItems="End">
-                        <Text id="_IDGenText43" text="8,400 INR"/>
-                        <Text id="_IDGenText44" text="0 INR"/>
-                    </HBox>
-                </VBox>
-            </HBox>
-            <!-- Field-by-field comparison: one row per field from the left -->
-            <HBox id="_IDGenHBox5" width="100%" class="valueCompareRowBlock">
-                <!-- Supplier 1 Values -->
-                <VBox id="_IDGenVBox6" width="48%">
- <!-- Adjust "44px" for your row height; if unsure, use browser tools to measure -->
-
-
-
-
-                <Text id="_IDGenText49" text="ASSOCIATED ELEC..." class="rightValue"/>
-            <Text id="_IDGenText50" text="1024436189" class="rightValue"/>
-            <Text id="_IDGenText51" text="01/03/2024" class="rightValue"/>
-           
-                    <Text id="_IDGenText58" text="TEST" class="rightValue"/>    <!-- Scope and Responsibilities -->
-                    <Text id="_IDGenText59" text="TEST" class="rightValue"/>    <!-- Commercial Terms -->
-                    <Text id="_IDGenText60" text="TEST" class="rightValue"/>
-                    <Text id="_IDGenText61" text="TEST" class="rightValue"/>
-                    <Text id="_IDGenText62" text="Vivek Modgil" class="rightValue"/>
-                    <Text id="_IDGenText63" text="123456789" class="rightValue"/>
-                    <Text id="_IDGenText64" text="name one" class="rightValue"/>
-                    <Text id="_IDGenText65" text="YES" class="rightValue"/>
-                    <Text id="_IDGenText66" text="YES" class="rightValue"/>
-                </VBox>
-                <!-- Supplier 2 Values -->
-                <VBox id="_IDGenVBox7" width="48%">
- <!-- Adjust "44px" for your row height; if unsure, use browser tools to measure -->
-                           <Text id="_IDGenText52" text="New Supplier test 2" class="rightValue"/>
-            <Text id="_IDGenText53" text="1024436189" class="rightValue"/>
-            <Text id="_IDGenText54" text="01/03/2024" class="rightValue"/>
-         
-                    <Text id="_IDGenText80" text="TEST" class="rightValue"/>    <!-- Scope and Responsibilities -->
-                    <Text id="_IDGenText81" text="TEST" class="rightValue"/>    <!-- Commercial Terms -->
-                    <Text id="_IDGenText82" text="TEST" class="rightValue"/>
-                    <Text id="_IDGenText83" text="TEST" class="rightValue"/>
-                    <Text id="_IDGenText84" text="name two" class="rightValue"/>
-                    <Text id="_IDGenText85" text="987654321" class="rightValue"/>
-                    <Text id="_IDGenText86" text="YES" class="rightValue"/>
-                    <Text id="_IDGenText87" text="YES" class="rightValue"/>
-                </VBox>
-            </HBox>
-        </VBox>
-    </HBox>
-</ScrollContainer>
+        </HBox>
+    </ScrollContainer>
 </core:FragmentDefinition>

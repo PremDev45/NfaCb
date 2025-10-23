@@ -1,7 +1,7 @@
 const cds = require('@sap/cds');
 
 module.exports = cds.service.impl(async function () {
-    let { NfaDetails, NfaVendorData, NfaVendorItemsDetails, NfaEventHistory } = this.entities;
+    let { NfaDetails, NfaVendorData, NfaVendorItemsDetails, NfaEventHistory, NfaVendorDueDeligenceDetails } = this.entities;
 
     this.on('nfaObjectPageData', async (req) => {
         // debugger
@@ -12,7 +12,8 @@ module.exports = cds.service.impl(async function () {
         const nfaEventHistory = await SELECT.from(NfaEventHistory).where({ NfaNumber: NfaId });
         const vendorDataRecord = await SELECT.from(NfaVendorData).where({ NfaNumber: NfaId });
         const vendorDataItemRecord = await SELECT.from(NfaVendorItemsDetails).where({ NfaNumber: NfaId });
-        let result = [nfaRecord, nfaEventHistory, vendorDataRecord, vendorDataItemRecord];
+        const vendorDueDeligenceDetails = await SELECT.from(NfaVendorDueDeligenceDetails).where({ NfaNumber: NfaId });
+        let result = [nfaRecord, nfaEventHistory, vendorDataRecord, vendorDataItemRecord, vendorDueDeligenceDetails];
         return JSON.stringify(result);
     })
 })

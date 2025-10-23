@@ -120,4 +120,35 @@ sap.ui.define([
             }
         
     };
+    sap.ui.define([
+  "sap/ui/core/mvc/Controller",
+  "sap/ui/model/json/JSONModel"
+], function (Controller, JSONModel) {
+  "use strict";
+
+  return Controller.extend("your.namespace.YourView", {
+    onInit: function () {
+      // Create JSON model with showRound2 = false by default
+      var oModel = new JSONModel({
+        showRound2: false
+      });
+      this.getView().setModel(oModel);
+    },
+
+    onToggleRound2: function () {
+      var oModel = this.getView().getModel();
+      var bShow = oModel.getProperty("/showRound2");
+      oModel.setProperty("/showRound2", !bShow);
+
+      // Change button text dynamically
+      var oButton = this.byId("btnExpandRound2");
+      if (!bShow) {
+        oButton.setText("Collapse Round 2");
+      } else {
+        oButton.setText("Expand Round 2");
+      }
+    }
+  });
+});
+
 });

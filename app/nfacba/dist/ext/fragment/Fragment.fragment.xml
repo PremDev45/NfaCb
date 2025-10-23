@@ -46,9 +46,6 @@
 						<Column class="custcolorclass" id="col2">
 							<Text id="item_desc" text="Item Desc" tooltip="Item Desc" wrapping="false" />
 						</Column>
-						<Column id="plantcode">
-							<Text id="plantcodetext" text="Plant Code" tooltip="Plant Code" wrapping="false" />
-						</Column>
 						<Column id="col10">
 							<Text id="tag_no" text="Tag No" tooltip="Tag No" wrapping="false" />
 						</Column>

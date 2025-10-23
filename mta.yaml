@@ -80,7 +80,8 @@ modules:
       commands:
         - npm install
         - npm run build:cf
-      supported-platforms: []
+      supported-platforms:
+        []
 resources:
   - name: NfaCb-destination-service
     type: org.cloudfoundry.managed-service
