@@ -16,6 +16,7 @@ service NfaForm {
     entity Approvers             as projection on db.Approvers;
     function getDataForUserAndProject(user: String, project: String) returns String;
     function nfaObjectPageData(projectId : String) returns String;
+    function generateExcel(DocId : String) returns String;
 }
 
 service NfaApproval {

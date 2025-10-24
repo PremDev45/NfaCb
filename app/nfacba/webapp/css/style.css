@@ -1800,9 +1800,9 @@
 
 .gridContainer {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 0.8fr);
     /* 3 equal-width columns */
-    gap: 1.5rem;
+    gap: 1.2rem;
     /* spacing between cells */
     width: 100%;
 }

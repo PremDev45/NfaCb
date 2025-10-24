@@ -7,6 +7,41 @@ sap.ui.define([
         onPress: function (oEvent) {
             MessageToast.show("Custom handler invoked.");
         },
+        onExportExcel: async function (oEvent) {
+            debugger;
+            const url = window.location.href;
+            const NfaNumber = (url.match(/NfaNumber='([^']+)'/) || [])[1] || null;
+
+            if (!NfaNumber) {
+                sap.m.MessageToast.show("NFA Number not found.");
+                return;
+            }
+
+            try {
+                const serviceUrl = `/odata/v4/nfa-form/generateExcel(DocId='${NfaNumber}')`;
+
+                const response = await fetch(serviceUrl);
+                if (!response.ok) throw new Error("Failed to generate Excel");
+
+                const blob = await response.blob();
+                const blobUrl = window.URL.createObjectURL(blob);
+
+                const a = document.createElement("a");
+                a.href = blobUrl;
+                a.download = `NFA_${NfaNumber}.xlsx`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                window.URL.revokeObjectURL(blobUrl);
+                sap.m.MessageToast.show("Excel downloaded successfully");
+            } catch (err) {
+                console.error("Excel download failed:", err);
+                sap.m.MessageToast.show("Excel download failed");
+            }
+        },
+
+
 
         onRowExpand: function (oEvent) {
             debugger;

@@ -10,79 +10,79 @@
     wrap="Wrap"
     class="sapUiSmallMarginTop gridContainer">
 
-    <!-- Base Language -->
-    <VBox id="_IDGenVBox106" class="gridItem">
-        <Label id="_IDGenLabel7" text="Base Language" />
-        <Text id="_IDGenText7" text="{= ${BaseLanguage} ? ${BaseLanguage} : '-' }"/>
-    </VBox>
+        <!-- Base Language -->
+        <VBox id="_IDGenVBox106" class="gridItem">
+            <Label id="_IDGenLabel7" text="Base Language" />
+            <Text id="_IDGenText7" text="{= ${BaseLanguage} ? ${BaseLanguage} : '-' }"/>
+        </VBox>
 
-    <!-- Departments -->
-    <VBox id="_IDGenVBox107" class="gridItem">
-        <Label id="_IDGenLabel41" text="Departments" />
-        <Text id="_IDGenText8" text="{= ${Departments} ? ${Departments} : '-' }"/>
-    </VBox>
+        <!-- Departments -->
+        <VBox id="_IDGenVBox107" class="gridItem">
+            <Label id="_IDGenLabel41" text="Departments" />
+            <Text id="_IDGenText8" text="{= ${Departments} ? ${Departments} : '-' }"/>
+        </VBox>
 
-    <!-- Baseline Spend -->
-    <VBox id="_IDGenVBox108" class="gridItem">
-        <Label id="_IDGenLabel42" text="Baseline Spend" />
-        <Text id="_IDGenText9" text="{= ${BaseLineSpend} ? ${BaseLineSpend} : '-' }"/>
-    </VBox>
+        <!-- Baseline Spend -->
+        <VBox id="_IDGenVBox108" class="gridItem">
+            <Label id="_IDGenLabel42" text="Baseline Spend" />
+            <Text id="_IDGenText9" text="{= ${BaseLineSpend} ? ${BaseLineSpend} : '-' }"/>
+        </VBox>
 
-    <!-- Currency -->
-    <VBox id="_IDGenVBox109" class="gridItem">
-        <Label id="_IDGenLabel43" text="Currency" />
-        <Text id="_IDGenText10" text="{= ${ProjectCurrencyORBaseCurrency} ? ${ProjectCurrencyORBaseCurrency} : '-' }"/>
-    </VBox>
+        <!-- Currency -->
+        <VBox id="_IDGenVBox109" class="gridItem">
+            <Label id="_IDGenLabel43" text="Currency" />
+            <Text id="_IDGenText10" text="{= ${ProjectCurrencyORBaseCurrency} ? ${ProjectCurrencyORBaseCurrency} : '-' }"/>
+        </VBox>
 
-    <!-- Owner -->
-    <VBox id="_IDGenVBox110" class="gridItem">
-        <Label id="_IDGenLabel44" text="Owner" />
-        <Text id="_IDGenText11" text="{= ${Owner} ? ${Owner} : '-' }"/>
-    </VBox>
+        <!-- Owner -->
+        <VBox id="_IDGenVBox110" class="gridItem">
+            <Label id="_IDGenLabel44" text="Owner" />
+            <Text id="_IDGenText11" text="{= ${Owner} ? ${Owner} : '-' }"/>
+        </VBox>
 
-    <!-- Target Savings % -->
-    <VBox id="_IDGenVBox111" class="gridItem">
-        <Label id="_IDGenLabel45" text="Target Savings %" />
-        <Text id="_IDGenText12" text="{= ${TargetSavings} ? ${TargetSavings} : '-' }"/>
-    </VBox>
+        <!-- Target Savings % -->
+        <VBox id="_IDGenVBox111" class="gridItem">
+            <Label id="_IDGenLabel45" text="Target Savings %" />
+            <Text id="_IDGenText12" text="{= ${TargetSavings} ? ${TargetSavings} : '-' }"/>
+        </VBox>
 
-    <!-- Commodity -->
-    <VBox id="_IDGenVBox112" class="gridItem">
-        <Label id="_IDGenLabel46" text="Commodity" />
-        <Text id="_IDGenText13" text="{= ${Commodity} ? ${Commodity} : '-' }"/>
-    </VBox>
+        <!-- Commodity -->
+        <VBox id="_IDGenVBox112" class="gridItem">
+            <Label id="_IDGenLabel46" text="Commodity" />
+            <Text id="_IDGenText13" text="{= ${Commodity} ? ${Commodity} : '-' }"/>
+        </VBox>
 
-    <!-- Version -->
-    <VBox id="_IDGenVBox113" class="gridItem">
-        <Label id="_IDGenLabel47" text="Version" />
-        <Text id="_IDGenText14" text="{= ${Version} ? ${Version} : '-' }"/>
-    </VBox>
+        <!-- Version -->
+        <VBox id="_IDGenVBox113" class="gridItem">
+            <Label id="_IDGenLabel47" text="Version" />
+            <Text id="_IDGenText14" text="{= ${Version} ? ${Version} : '-' }"/>
+        </VBox>
 
-    <!-- Creation Date -->
-    <VBox id="_IDGenVBox114" class="gridItem">
-        <Label id="_IDGenLabel48" text="Creation Date" />
-        <Text id="_IDGenText77" text="{= ${RfpPublishDate} ? ${RfpPublishDate} : '-' }"/>
-    </VBox>
+        <!-- Creation Date -->
+        <VBox id="_IDGenVBox114" class="gridItem">
+            <Label id="_IDGenLabel48" text="Creation Date" />
+            <Text id="_IDGenText77" text="{= ${RfpPublishDate} ? ${RfpPublishDate} : '-' }"/>
+        </VBox>
 
-    <!-- Regions -->
-    <VBox id="_IDGenVBox115" class="gridItem">
-        <Label id="_IDGenLabel49" text="Regions" />
-        <Text id="_IDGenText78" text="{= ${Regions} ? ${Regions} : '-' }"/>
-    </VBox>
+        <!-- Regions -->
+        <VBox id="_IDGenVBox115" class="gridItem">
+            <Label id="_IDGenLabel49" text="Regions" />
+            <Text id="_IDGenText78" text="{= ${Regions} ? ${Regions} : '-' }"/>
+        </VBox>
 
-    <!-- Anticipated Contract Effective Date -->
-    <VBox id="_IDGenVBox116" class="gridItem">
-        <Label id="_IDGenLabel50" text="Anticipated Contract Effective Date" />
-        <Text id="_IDGenText79" text="{= ${AnticipatedContractEffectiveDate} ? ${AnticipatedContractEffectiveDate} : '-' }"/>
-    </VBox>
+        <!-- Anticipated Contract Effective Date -->
+        <VBox id="_IDGenVBox116" class="gridItem">
+            <Label id="_IDGenLabel50" text="Anticipated Contract Effective Date" />
+            <Text id="_IDGenText79" text="{= ${AnticipatedContractEffectiveDate} ? ${AnticipatedContractEffectiveDate} : '-' }"/>
+        </VBox>
 
-    <!-- Last Modified -->
-    <VBox id="_IDGenVBox117" class="gridItem">
-        <Label id="_IDGenLabel51" text="Last Modified" />
-        <Text id="_IDGenText80" text="{= ${LastModified} ? ${LastModified} : '-' }"/>
-    </VBox>
+        <!-- Last Modified -->
+        <VBox id="_IDGenVBox117" class="gridItem">
+            <Label id="_IDGenLabel51" text="Last Modified" />
+            <Text id="_IDGenText80" text="{= ${LastModified} ? ${LastModified} : '-' }"/>
+        </VBox>
 
-</HBox>
+    </HBox>
 
     </VBox>
 </core:FragmentDefinition>
